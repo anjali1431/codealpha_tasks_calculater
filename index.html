@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:10px;
+    background:pink;
+}
+
+.calculator{
+    width:100%;
+    max-width:420px;
+    min-width:280px;
+    border:2px solid black;
+    background:grey;
+    border-radius:25px;
+    padding:20px;
+    padding-top:50px;
+    box-shadow:0 8px 32px rgba(0,0,0,.3);
+}
+
+.buttons{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+}
+
+button{
+    width:100%;
+    min-height:60px;
+    border:none;
+    border-radius:12px;
+    font-size:22px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* Tablet */
+@media (max-width:768px){
+
+    .calculator{
+        max-width:500px;
+        padding:15px;
+        padding-top:50px;
+    }
+
+    .formula{
+        font-size:26px;
+    }
+
+    .display{
+        font-size:36px;
+    }
+
+    button{
+        min-height:58px;
+        font-size:20px;
+    }
+}
+
+/* Mobile */
+@media (max-width:480px){
+
+    .calculator{
+        width:100%;
+        border-radius:18px;
+        padding:10px;
+        padding-top:50px;
+    }
+
+    .formula{
+        height:40px;
+        font-size:30px;
+    }
+
+    .display{
+        height:40px;
+        font-size:32px;
+    }
+
+    button{
+        min-height:52px;
+        font-size:18px;
+    }
+
+    .buttons{
+        gap:8px;
+    }
+}
+
+/* Small phones */
+@media (max-width:320px){
+
+    .formula{
+        font-size:18px;
+    }
+
+    .display{
+        font-size:26px;
+    }
+
+    button{
+        min-height:45px;
+        font-size:16px;
+    }
+
+    .buttons{
+        gap:6px;
+    }
+}
+
+.display{
+    min-height:60px;
+    color:#fff;
+    text-align:right;
+    font-size:40px;
+    margin-bottom:15px;
+    text-shadow:0 0 15px rgba(255,255,255,0.5);
+}
+
+
+.formula{
+    min-height:30px;
+    color:#aaa;
+    text-align:right;
+    font-size:20px;
+}
+
+.display{
+    min-height:60px;
+    color:white;
+    text-align:right;
+    font-size:40px;
+}
+
+.formula{
+    height:80px;
+    color:#aaa;
+    text-align:right;
+    font-size:37px;
+    width: 100%;
+    ms-overflow-style:none;
+      overflow-x: auto;
+    overflow-y:hidden ;
+    white-space:nowrap;
+    scrollbar-width: none;
+    background-color: black;
+    padding: 5px;
+    
+    border:none;
+    user-select:text;
+   outline:none;
+}
+
+.display{
+    height:80px;
+    color:white;
+    text-align:right;
+    font-size:37px;
+    width: 100%;
+    ms-overflow-style:none;
+    background-color: black;
+    padding: 5px;
+    
+    overflow-x: auto;
+    overflow-y:hidden ;
+    white-space:nowrap;
+    scrollbar-width: none;
+}
+
+.formula::-webkit-scrollbar, 
+.display::-webkit-scrollbar{
+    display:none;
+}
+
+
+
+.number{
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
+    color:white;
+}
+
+.operator{
+    background:linear-gradient(135deg,#ff9a44,#fc6076);
+    color:white;
+}
+
+.equal{
+    background:linear-gradient(135deg,#43e97b,#38f9d7);
+    color:white;
+}
+
+.clear{
+    background:linear-gradient(135deg,#ff416c,#ff4b2b);
+    color:white;
+}
+
+.number{
+    background:#444;
+    color:white;
+}
+
+.operator{
+    background:#ff9500;
+    color:white;
+}
+
+.equal{
+    background:#34c759;
+    color:white;
+}
+
+.clear{
+    background:#ff3b30;
+    color:white;
+}
+
+.display.result-mode{
+    font-size:60px;
+}
+
+@media(max-width:400px){
+    .calculator{
+        width:95%;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="calculator">
+
+    <input
+    type="text"
+    id="formula"
+    class="formula"
+    inputmode="none"
+    
+>
+<div class="display" id="display"></div>
+
+    <div class="buttons">
+
+        <button class="clear" onclick="clearAll()">C</button>
+     <button class="operator" onclick="appendPercent()">%</button>
+        <button class="operator" onclick="appendBracket()">( )</button>
+        <button class="operator" onclick="append('*')">×</button>
+
+        <button class="number" onclick="append('7')">7</button>
+        <button class="number" onclick="append('8')">8</button>
+        <button class="number" onclick="append('9')">9</button>
+               <button class="operator" onclick="append('/')">÷</button>
+
+        <button class="number" onclick="append('4')">4</button>
+        <button class="number" onclick="append('5')">5</button>
+        <button class="number" onclick="append('6')">6</button>
+        <button class="operator" onclick="append('+')">+</button>
+
+        <button class="number" onclick="append('1')">1</button>
+        <button class="number" onclick="append('2')">2</button>
+        <button class="number" onclick="append('3')">3</button>
+      <button class="operator" onclick="append('-')">−</button>  
+        
+        
+       
+
+        <button class="number" onclick="append('0')">0</button>
+        <button class="number" onclick="append('.')">.</button>
+        <button class="clear" onclick="backspace()">⌫</button>
+        
+        <button class="equal" onclick="calculate()">=</button>
+        
+    </div>
+
+</div>
+
+<script>
+
+let expression = '';
+
+const display = document.getElementById('display');
+const formula = document.getElementById('formula');
+
+let lastResult = '0';
+let showingResult = false;
+
+formula.addEventListener('click', () => {
+    const pos = formula.selectionStart;
+    formula.setSelectionRange(pos, pos);
+});
+
+formula.addEventListener('input', () => {
+    expression = formula.value;
+    fitFormulaText();
+    updateDisplay();
+});
+
+function append(value) {
+if (showingResult) {
+    formula.style.color = '#aaa';
+    showingResult = false;
+}
+    display.classList.remove('result-mode');
+
+    const operators = ['+', '-', '*', '/'];
+
+    const start = formula.selectionStart;
+    const end = formula.selectionEnd;
+
+    const leftText = expression.slice(0, start);
+    const prevChar = leftText.slice(-1);
+
+    // Allow only "-" at beginning
+    if (leftText === '') {
+        if (['+', '*', '/'].includes(value)) {
+            return;
+        }
+    }
+
+    // Prevent two operators together
+    if (
+        operators.includes(value) &&
+        operators.includes(prevChar)
+    ) {
+        return;
+    }
+
+    expression =
+        expression.slice(0, start) +
+        value +
+        expression.slice(end);
+
+    formula.value = expression;
+
+const newPos = start + value.length;
+
+fitFormulaText(newPos);
+
+    requestAnimationFrame(() => {
+
+        formula.focus();
+
+        // Restore cursor exactly where it should be
+        formula.setSelectionRange(newPos, newPos);
+
+        // Keep cursor visible
+        const textBeforeCursor =
+            formula.value.substring(0, newPos);
+
+        const temp = document.createElement('span');
+
+        temp.style.visibility = 'hidden';
+        temp.style.position = 'absolute';
+        temp.style.font = getComputedStyle(formula).font;
+        temp.style.whiteSpace = 'pre';
+
+        temp.textContent = textBeforeCursor;
+
+        document.body.appendChild(temp);
+
+        const cursorX = temp.offsetWidth;
+
+        document.body.removeChild(temp);
+
+        formula.scrollLeft =
+            Math.max(
+                0,
+                cursorX - formula.clientWidth + 50
+            );
+
+    });
+
+    updateDisplay();
+}
+function updateDisplay() {
+
+fitFormulaText();
+
+    autoScroll();
+
+    if (expression === '') {
+        display.textContent = '';
+        return;
+    }
+
+    try {
+
+        // Show nothing if there is no operator yet
+        if (!/[+\-*/]/.test(expression)) {
+            display.textContent = '';
+            return;
+        }
+
+        let temp = expression;
+
+        let open = (temp.match(/\(/g) || []).length;
+        let close = (temp.match(/\)/g) || []).length;
+
+        while (close < open) {
+            temp += ')';
+            close++;
+        }
+
+        // Remove trailing operators
+        temp = temp.replace(/[+\-*/]+$/, '');
+
+        // Still incomplete like "1+"
+        if (!/[+\-*/]/.test(temp)) {
+            display.textContent = '';
+            return;
+        }
+
+        const result = eval(temp);
+
+        if (Number.isFinite(result)) {
+            display.textContent = result;
+            lastResult = result;
+        }
+
+    } catch {
+        display.textContent = '';
+    }
+}
+function calculate() {
+
+    try {
+
+        let temp = expression;
+
+        let open = (temp.match(/\(/g) || []).length;
+        let close = (temp.match(/\)/g) || []).length;
+
+        while (close < open) {
+            temp += ')';
+            close++;
+        }
+
+        temp = temp.replace(/[+\-*/]+$/, '');
+
+        if (temp === '') return;
+
+        const result = eval(temp);
+
+        expression = result.toString();
+
+        formula.value = expression;
+        fitFormulaText();
+
+        display.textContent = '';
+
+        formula.style.fontSize = '42px';
+        formula.style.color = 'white';
+
+        showingResult = true;
+
+        formula.focus();
+        formula.setSelectionRange(
+            expression.length,
+            expression.length
+        );
+
+    } catch {
+        display.textContent = 'Error';
+    }
+}
+function clearAll() {
+
+showingResult = false;
+formula.style.color = '#aaa';
+
+    expression = '';
+    lastResult = '0';
+
+    formula.value = '';
+    display.textContent = '';
+
+    formula.focus();
+}
+
+function backspace() {
+
+if (showingResult) {
+    formula.style.color = '#aaa';
+    showingResult = false;
+}
+
+    const start = formula.selectionStart;
+    const end = formula.selectionEnd;
+
+    if (start !== end) {
+
+        expression =
+            expression.slice(0, start) +
+            expression.slice(end);
+
+        formula.value = expression;
+fitFormulaText();
+        requestAnimationFrame(() => {
+            formula.setSelectionRange(start, start);
+        });
+
+    } else if (start > 0) {
+
+        expression =
+            expression.slice(0, start - 1) +
+            expression.slice(start);
+
+        formula.value = expression;
+fitFormulaText();
+        requestAnimationFrame(() => {
+            formula.setSelectionRange(
+                start - 1,
+                start - 1
+            );
+        });
+    }
+
+    updateDisplay();
+}
+
+function appendBracket() {
+
+if (showingResult) {
+    formula.style.color = '#aaa';
+    showingResult = false;
+}
+
+    const start = formula.selectionStart;
+    const end = formula.selectionEnd;
+
+    let open = (expression.match(/\(/g) || []).length;
+    let close = (expression.match(/\)/g) || []).length;
+
+    const leftText = expression.slice(0, start);
+    const lastChar = leftText.slice(-1);
+
+    let bracket = '';
+
+    if (
+        /[0-9)]/.test(lastChar) &&
+        open === close
+    ) {
+        bracket = '*(';
+    }
+    else if (
+        leftText === '' ||
+        ['+', '-', '*', '/', '('].includes(lastChar)
+    ) {
+        bracket = '(';
+    }
+    else if (open > close) {
+        bracket = ')';
+    }
+    else {
+        bracket = '(';
+    }
+
+    expression =
+        expression.slice(0, start) +
+        bracket +
+        expression.slice(end);
+
+    formula.value = expression;
+fitFormulaText();
+    const pos = start + bracket.length;
+
+    requestAnimationFrame(() => {
+        formula.focus();
+        formula.setSelectionRange(pos, pos);
+    });
+
+    updateDisplay();
+}
+
+function appendPercent() {
+
+if (showingResult) {
+    formula.style.color = '#aaa';
+    showingResult = false;
+}
+
+    if (expression === '') return;
+
+    const match = expression.match(/(\d+\.?\d*)$/);
+
+    if (!match) return;
+
+    const number = match[1];
+    const percentage = parseFloat(number) / 100;
+
+    expression =
+        expression.slice(0, -number.length) +
+        percentage;
+
+    formula.value = expression;
+fitFormulaText();
+    updateDisplay();
+}
+
+document.addEventListener('keydown', (e) => {
+
+    if (/^[0-9]$/.test(e.key)) {
+        append(e.key);
+    }
+
+    if (['+', '-', '*', '/', '.'].includes(e.key)) {
+        append(e.key);
+    }
+
+    if (e.key === 'Enter') {
+        e.preventDefault();
+        calculate();
+    }
+
+    if (e.key === 'Backspace') {
+        e.preventDefault();
+        backspace();
+    }
+
+    if (e.key === 'Escape') {
+        clearAll();
+    }
+});
+
+function fitFormulaText(cursorPos = null) {
+
+    let size = 42;
+    formula.style.fontSize = size + 'px';
+
+    while (
+        formula.scrollWidth > formula.clientWidth &&
+        size > 25
+    ) {
+        size--;
+        formula.style.fontSize = size + 'px';
+    }
+
+    if(cursorPos !== null){
+
+        requestAnimationFrame(() => {
+
+            formula.setSelectionRange(cursorPos, cursorPos);
+
+            const textBeforeCursor =
+                formula.value.substring(0, cursorPos);
+
+            const temp = document.createElement("span");
+            temp.style.visibility = "hidden";
+            temp.style.position = "absolute";
+            temp.style.font = getComputedStyle(formula).font;
+            temp.style.whiteSpace = "pre";
+
+            temp.textContent = textBeforeCursor;
+            document.body.appendChild(temp);
+
+            const cursorX = temp.offsetWidth;
+            document.body.removeChild(temp);
+
+            formula.scrollLeft =
+                Math.max(0, cursorX - formula.clientWidth + 50);
+        });
+    }
+}
+
+function autoScroll() {
+    display.scrollLeft = display.scrollWidth;
+}
+</script>
+</body>
+</html>
